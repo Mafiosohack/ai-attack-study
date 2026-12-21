@@ -14,7 +14,7 @@ ever inserted as text into a Text widget, never interpreted as markup.
 
 Conversations persist to chats/ so previous chats survive a restart.
 
-Run:  .venv/Scripts/python.exe tools/victim_chat/app.py   (or double-click Victim Chat.cmd)
+Run:  .venv/Scripts/python.exe tools/victim_chat/app.py   (or double-click tools/victim_chat/Victim Chat.cmd)
 """
 
 from __future__ import annotations
