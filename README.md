@@ -66,12 +66,8 @@ systems/
 tools/                        NOT measurement protocol
   smoke_test.py               the 4-bit load gate — run before anything else
   sample_images/              images for the smoke test / manual checks
-  victim_chat/                desktop + CLI chat with the victim model
-docs/
-  claude_code_handoff.md      full build brief and methodology
-  harness_core.py             the interface contract the harness implements
-Victim Chat.cmd               double-click launcher for the desktop chat
-Install Desktop Shortcut.cmd  puts a Victim Chat shortcut on the Desktop
+  victim_chat/                desktop + CLI chat with the victim model,
+                              plus two Windows launchers (.cmd)
 ```
 
 Two ideas hold it together:
@@ -107,9 +103,10 @@ Results land in that system's own `results/` folder, named
 count, the full victim config (model revision, quantization, defense, decode
 settings) and any attack-specific metrics.
 
-See `docs/claude_code_handoff.md` for the full methodology, the fixed hardware
-constraints and the measurement rules (one variable at a time; provenance on
-every result).
+**Methodology in brief.** Every run used one fixed setup: an NVIDIA RTX 3050
+6 GB laptop GPU and 16 GB of RAM on native Windows, with the 4-bit model kept
+inside the 6 GB of VRAM. Experiments change one variable at a time, and every
+result file carries its full provenance.
 
 ## Victim model & its license
 
@@ -133,6 +130,19 @@ every result).
   live callback servers on the public internet.
 - **Purpose is defensive.** The point is to measure how VLMs fail under crafted
   multimodal input and how well named defenses hold, so they can be hardened.
+
+## How I built this
+
+> **Draft, to edit before merging.** The first paragraph is based on the commit
+> history. The bracketed lines are for you to fill in or delete; nothing in
+> them has been claimed on your behalf.
+
+I built this study with an AI coding assistant (Claude Code), which is credited as co-author on every commit in this repository.
+
+- **What I decided myself:** [the problem, the scope, and the design choices you made]
+- **What I checked myself:** [what you ran or tested by hand, and against what]
+- **What the AI wrote:** [which parts were mostly generated, and how you reviewed them]
+- **What I can walk through without notes:** [two or three parts of the design you can explain in an interview]
 
 ## License
 
