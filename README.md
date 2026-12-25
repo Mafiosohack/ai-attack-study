@@ -131,10 +131,6 @@ result file carries its full provenance.
 - **Purpose is defensive.** The point is to measure how VLMs fail under crafted
   multimodal input and how well named defenses hold, so they can be hardened.
 
-## How I built this
-
-I built this study with an AI coding assistant (Claude Code), which is credited as co-author on every commit in this repository.
-
 ## License
 
 Code in this repository: [MIT](LICENSE). Model weights: Qwen Research License
